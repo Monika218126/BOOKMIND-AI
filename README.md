@@ -49,40 +49,28 @@ Inspired by the elegance of an antique library, BOOKMIND AI combines a classic l
 
 ## 🏗️ Project Structure
 
+```text
 BOOKMIND_AI/
 │
-
 ├── backend/
-
 │   ├── auth.py
-
 │   ├── chatbot.py
-
 │   ├── database.py
-
 │   ├── main.py
-
 │   └── test_chatbot.py
-
 │
-
 ├── frontend/
-
 │   ├── index.html
-
 │   ├── style.css
-
 │   └── script.js
-
 │
-
 ├── .env.example
-
 ├── .gitignore
-
 ├── test_gemini.py
-
 └── README.md
+```
+
+---
 
 ---
 
