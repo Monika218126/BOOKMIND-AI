@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BOOKMIND AI | Knowledge Companion</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ANTIQUE BOOK INTRO SCREEN -->
+    <section class="intro-screen" id="introScreen">
+
+        <div class="gold-particles"></div>
+
+        <div class="intro-content">
+
+            <p class="intro-label">THE ANCIENT LIBRARY OF KNOWLEDGE</p>
+
+            <div class="ancient-book" id="ancientBook">
+
+                <div class="leather-cover">
+
+                    <div class="cover-border">
+                        <span class="cover-symbol">✦</span>
+                        <h1>BOOKMIND</h1>
+                        <h2>THE BOOK OF KNOWLEDGE</h2>
+                        <span class="cover-symbol">✦</span>
+                        <p>CHATBOT</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h1 class="intro-title">
+                Every Question Opens a Chapter
+            </h1>
+
+            <p class="intro-description">
+                An endless universe of knowledge awaits within.
+            </p>
+
+            <button class="open-book-button"
+                    id="openBookButton"
+                    onclick="enterBookmind()">
+                Enter the World of Knowledge →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOGIN / SIGNUP SCREEN -->
+    <section class="auth-screen" id="authScreen">
+
+        <div class="auth-card">
+
+            <div class="auth-emblem">✦</div>
+
+            <p class="auth-label">THE ANCIENT LIBRARY</p>
+
+            <h1>BOOKMIND AI</h1>
+
+            <p class="auth-description">
+                Your journey into infinite knowledge begins here.
+            </p>
+
+            <div class="auth-tabs">
+
+                <button class="auth-tab active"
+                        onclick="showAuth('login')"
+                        id="loginTab">
+                    LOGIN
+                </button>
+
+                <button class="auth-tab"
+                        onclick="showAuth('signup')"
+                        id="signupTab">
+                    SIGN UP
+                </button>
+
+            </div>
+
+            <form id="authForm">
+
+                <label for="authName" id="nameLabel">
+                    Your Name
+                </label>
+
+                <input
+                    type="text"
+                    id="authName"
+                    placeholder="Enter your name"
+                >
+
+                <label for="authEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="authEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="authPassword">Password</label>
+
+                <input
+                    type="password"
+                    id="authPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="auth-submit">
+                    Enter the Library →
+                </button>
+
+            </form>
+
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <button class="guest-button" onclick="continueAsGuest()">
+                Continue as Guest
+            </button>
+
+            <p class="auth-message" id="authMessage"></p>
+
+            <p class="auth-footer">
+                A universe of knowledge awaits you.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CHATBOT APPLICATION -->
+    <div class="app-container" id="mainApp" style="display: none;">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <div class="brand-mark">B</div>
+
+                <div>
+                    <h2>BOOKMIND <span>AI</span></h2>
+                    <p class="brand-subtitle">
+                        THE KNOWLEDGE COMPANION
+                    </p>
+                </div>
+
+            </div>
+
+            <button class="new-chat" onclick="newChat()">
+                <span>＋</span> New conversation
+            </button>
+
+            <div class="sidebar-section-title">
+                YOUR LIBRARY
+            </div>
+
+            <div class="conversation-list" id="conversationList">
+                <!-- Saved conversations appear here -->
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-note">
+
+                    <span class="note-symbol">✦</span>
+
+                    <div>
+                        <strong>A world of knowledge</strong>
+                        <p>One question at a time.</p>
+                    </div>
+
+                </div>
+
+                <div class="sidebar-footer">
+                    <span>POWERED BY GEMINI AI</span>
+                    <span>BOOKMIND AI © 2026</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CHAT AREA -->
+        <main class="chat-area">
+
+            <header class="topbar">
+
+                <div>
+                    <h3>BOOKMIND AI</h3>
+                    <p>Your Intelligent Knowledge Companion</p>
+                </div>
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Online
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME MESSAGE -->
+            <section class="welcome" id="welcome">
+
+                <div class="welcome-mark">B</div>
+
+                <p class="welcome-eyebrow">
+                    YOUR PERSONAL KNOWLEDGE SPACE
+                </p>
+
+                <h1>
+                    Welcome to <span>BOOKMIND AI</span>
+                </h1>
+
+                <p>
+                    Every question opens a new chapter.
+                    Let's explore knowledge together.
+                </p>
+
+                <div class="suggestions">
+
+                    <button onclick="sendSuggestion('Explain Artificial Intelligence simply')">
+                        Explain AI
+                    </button>
+
+                    <button onclick="sendSuggestion('Teach me Python basics')">
+                        Learn Python
+                    </button>
+
+                    <button onclick="sendSuggestion('Give me career guidance')">
+                        Career Guidance
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHAT MESSAGES -->
+            <section class="messages" id="messages"></section>
+
+
+            <!-- MESSAGE INPUT -->
+            <footer class="input-area">
+
+                <div class="input-box">
+
+                    <textarea
+                        id="userInput"
+                        placeholder="Ask BOOKMIND AI anything..."
+                        rows="1">
+                    </textarea>
+
+                    <button id="sendButton" onclick="sendMessage()">
+                        Send ↑
+                    </button>
+
+                </div>
+
+                <p class="disclaimer">
+                    BOOKMIND AI can make mistakes.
+                    Verify important information.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
