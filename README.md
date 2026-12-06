@@ -3,11 +3,7 @@
 ### Your Intelligent Conversational Companion
 
 BOOKMIND AI is an AI-powered conversational application designed to provide intelligent, interactive, and context-aware conversations.
-
-Inspired by the elegance of an antique library, BOOKMIND AI combines a classic literary atmosphere with modern Artificial Intelligence to create a unique chatbot experience.
-
 ---
-
 ## ✨ Features
 
 - 🤖 **AI-Powered Chatbot** – Interact with an AI assistant using the Gemini API.
@@ -46,7 +42,6 @@ Inspired by the elegance of an antique library, BOOKMIND AI combines a classic l
 - PowerShell
 
 ---
-
 ## 🏗️ Project Structure
 
 ```text
@@ -181,7 +176,6 @@ http://127.0.0.1:5500
 ## 🎯 Project Objective
 
 The objective of BOOKMIND AI is to build an intelligent conversational system that integrates Large Language Model APIs with a user-friendly web application.
-
 The project demonstrates practical implementation of API integration, backend development, frontend design, authentication, database operations, and conversational context management.
 
 ---
@@ -189,9 +183,7 @@ The project demonstrates practical implementation of API integration, backend de
 ## 👩‍💻 Developer
 
 **Monika M.**
-
 B.Tech – Artificial Intelligence and Data Science
-
 GitHub: https://github.com/Monika218126
 
 ---
